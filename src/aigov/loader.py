@@ -88,9 +88,9 @@ def merge(inv: Inventory, data: dict[str, Any], origin: str) -> list[str]:
                     likelihood=_score(r["likelihood"], w),
                     impact=_score(r["impact"], w),
                     mitigations=_list(r.get("mitigations")),
-                    residual_likelihood=_score(r["residual_likelihood"], w)
-                    if "residual_likelihood" in r
-                    else None,
+                    residual_likelihood=(
+                        _score(r["residual_likelihood"], w) if "residual_likelihood" in r else None
+                    ),
                     residual_impact=_score(r["residual_impact"], w) if "residual_impact" in r else None,
                     owner=str(r.get("owner", "")),
                     category=str(r.get("category", "")),

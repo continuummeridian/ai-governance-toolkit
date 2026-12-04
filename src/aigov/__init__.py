@@ -1,7 +1,7 @@
 """ai-governance-toolkit: file-based inventory, tiering and documentation for AI systems."""
 
-from .model import Inventory, Review, Risk, System, Tier
 from .loader import InventoryError, load_dir
+from .model import Inventory, Review, Risk, System, Tier
 from .tiering import TierResult, assign_tier
 
 __version__ = "0.3.0"

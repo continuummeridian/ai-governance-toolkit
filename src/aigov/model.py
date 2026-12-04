@@ -42,10 +42,15 @@ class Provenance(str, Enum):
 # Intake questions. Keys are stable identifiers used in YAML; text is shown in
 # checklists and cards.
 INTAKE_QUESTIONS: dict[str, str] = {
-    "manipulative_or_exploitative": "Is it designed to manipulate people against their interests or exploit vulnerabilities?",
+    "manipulative_or_exploitative": (
+        "Is it designed to manipulate people against their interests or exploit vulnerabilities?"
+    ),
     "social_scoring": "Does it score people's general trustworthiness for unrelated decisions?",
     "decisions_about_people": "Does it make or materially shape decisions about individuals?",
-    "significant_effect": "Could those decisions significantly affect someone's access to work, money, housing, education or services?",
+    "significant_effect": (
+        "Could those decisions significantly affect someone's access to work, money, housing, "
+        "education or services?"
+    ),
     "safety_component": "Is it a safety component of a physical asset, product or infrastructure?",
     "biometric": "Does it identify or categorise people from biometric data?",
     "vulnerable_groups": "Are children or other vulnerable people among the affected?",
@@ -129,9 +134,7 @@ class Inventory:
     reviews: list[Review] = field(default_factory=list)
 
     def risks_for(self, system_id: str) -> list[Risk]:
-        return sorted(
-            (r for r in self.risks if r.system == system_id), key=lambda r: (-r.residual, r.id)
-        )
+        return sorted((r for r in self.risks if r.system == system_id), key=lambda r: (-r.residual, r.id))
 
     def last_review(self, system_id: str) -> Review | None:
         rs = [r for r in self.reviews if r.system == system_id]
