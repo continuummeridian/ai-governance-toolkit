@@ -1,5 +1,6 @@
-# Synthetic example inventory for a small engineering consultancy.
-# All names, vendors and figures are illustrative.
+# Worked example modelled on the kinds of projects our team has delivered.
+# Names, identifiers, dates and figures are invented, so no client or licensed
+# material is included.
 systems:
   - id: SYS-001
     name: Meeting notes assistant
