@@ -1,0 +1,14 @@
+reviews:
+  - system: SYS-001
+    date: 2025-10-14
+    reviewer: Director
+    outcome: approved
+  - system: SYS-003
+    date: 2026-09-02
+    reviewer: Director
+    outcome: approved-with-conditions
+    notes: Pilot limited to clay and concrete pipes until recall reaches target.
+  - system: SYS-005
+    date: 2026-03-20
+    reviewer: Director
+    outcome: approved

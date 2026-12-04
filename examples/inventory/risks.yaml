@@ -1,0 +1,46 @@
+risks:
+  - id: R-003-1
+    system: SYS-003
+    title: Missed structural defect leads to wrong rehabilitation choice
+    category: safety
+    likelihood: 3
+    impact: 5
+    mitigations: [100% review of flagged frames, 10% sample of unflagged frames, recall monitored per survey]
+    residual_likelihood: 2
+    residual_impact: 4
+    owner: Engineering Lead
+  - id: R-003-2
+    system: SYS-003
+    title: Performance drops on pipe materials absent from training data
+    category: performance
+    likelihood: 3
+    impact: 3
+    mitigations: [material recorded per survey, model disabled for unvalidated materials]
+    residual_likelihood: 1
+    owner: Engineering Lead
+  - id: R-005-1
+    system: SYS-005
+    title: Chatbot quotes incorrect prices or commitments
+    category: commercial
+    likelihood: 3
+    impact: 3
+    mitigations: [no pricing in the knowledge base, disclaimer in every answer]
+    residual_likelihood: 2
+    residual_impact: 2
+    owner: Director
+  - id: R-001-1
+    system: SYS-001
+    title: Sensitive HR discussion captured in a summary
+    category: privacy
+    likelihood: 2
+    impact: 4
+    mitigations: [recording off for HR meetings]
+    residual_likelihood: 1
+    owner: Operations Lead
+  - id: R-004-1
+    system: SYS-004
+    title: Unequal ranking across protected groups
+    category: fairness
+    likelihood: 4
+    impact: 5
+    owner: ""

@@ -1,0 +1,132 @@
+# Synthetic example inventory for a small engineering consultancy.
+# All names, vendors and figures are illustrative.
+systems:
+  - id: SYS-001
+    name: Meeting notes assistant
+    purpose: Summarises internal meeting recordings into actions and decisions.
+    owner: Operations Lead
+    lifecycle: production
+    provenance: third-party-api
+    model: general-purpose LLM
+    vendor: Example AI Co
+    data_sources: [internal meeting audio, calendar metadata]
+    users: [staff]
+    affected: [staff]
+    oversight: Meeting chair edits the summary before it is circulated.
+    limitations: [mis-attributes speakers in noisy rooms]
+    intake:
+      manipulative_or_exploitative: false
+      social_scoring: false
+      decisions_about_people: false
+      significant_effect: false
+      safety_component: false
+      biometric: false
+      vulnerable_groups: false
+      autonomous_action: false
+      interacts_with_public: false
+      generates_content: true
+      personal_data: true
+      human_in_loop: true
+
+  - id: SYS-002
+    name: Standards change digest
+    purpose: >
+      Reads public notices of standard revisions and drafts plain-English
+      summaries of what changed, for client newsletters.
+    owner: Research Lead
+    lifecycle: pilot
+    provenance: third-party-api
+    model: general-purpose LLM
+    data_sources: [public standards-body announcements]
+    users: [research team]
+    affected: [newsletter readers]
+    oversight: A chartered engineer checks every summary against the source notice.
+    limitations: [may overstate the scope of a change, cannot read paywalled text]
+    intake:
+      manipulative_or_exploitative: false
+      social_scoring: false
+      decisions_about_people: false
+      significant_effect: false
+      safety_component: false
+      biometric: false
+      vulnerable_groups: false
+      autonomous_action: false
+      interacts_with_public: false
+      generates_content: true
+      personal_data: false
+      human_in_loop: true
+
+  - id: SYS-003
+    name: Pipe defect pre-screening
+    purpose: >
+      Flags likely defects in CCTV pipe-survey footage so that engineers review
+      the flagged frames first. Results feed rehabilitation recommendations.
+    owner: Engineering Lead
+    lifecycle: pilot
+    provenance: fine-tuned
+    model: image classifier fine-tuned on synthetic and licensed survey frames
+    data_sources: [client CCTV survey footage]
+    users: [survey engineers]
+    affected: [asset owners, public relying on the asset]
+    oversight: >
+      Engineers review every flagged frame and a 10% sample of unflagged frames.
+      The engineer, not the model, grades the defect.
+    limitations: [lower recall on unlit or flooded sections, not validated on brick sewers]
+    intake:
+      manipulative_or_exploitative: false
+      social_scoring: false
+      decisions_about_people: false
+      significant_effect: false
+      safety_component: true
+      biometric: false
+      vulnerable_groups: false
+      autonomous_action: false
+      interacts_with_public: false
+      generates_content: false
+      personal_data: false
+      human_in_loop: true
+
+  - id: SYS-004
+    name: CV shortlisting add-on
+    purpose: Ranks job applications inside the recruitment platform.
+    owner: ""
+    lifecycle: proposed
+    provenance: embedded-vendor
+    vendor: Example HR Platform
+    intake:
+      decisions_about_people: true
+      significant_effect: true
+      personal_data: true
+      autonomous_action: false
+
+  - id: SYS-005
+    name: Website enquiry chatbot
+    purpose: Answers questions about services and routes enquiries to sales@.
+    owner: Director
+    lifecycle: production
+    provenance: third-party-api
+    model: general-purpose LLM
+    data_sources: [published website content, visitor messages]
+    users: [website visitors]
+    affected: [website visitors]
+    oversight: Conversations are reviewed weekly; the bot cannot make commitments.
+    limitations: [may give outdated pricing]
+    intake:
+      manipulative_or_exploitative: false
+      social_scoring: false
+      decisions_about_people: false
+      significant_effect: false
+      safety_component: false
+      biometric: false
+      vulnerable_groups: false
+      autonomous_action: false
+      interacts_with_public: true
+      generates_content: true
+      personal_data: true
+      human_in_loop: false
+
+  - id: SYS-006
+    name: Legacy spam scorer
+    purpose: Retired e-mail filter.
+    owner: Operations Lead
+    lifecycle: retired
