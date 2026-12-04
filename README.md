@@ -54,4 +54,4 @@ and [`docs/operating-model.md`](docs/operating-model.md).
 
 ## Licence
 
-Apache 2.0 © Continuum Meridian Ventures Ltd
+Apache 2.0 © Continuum Meridian Ventures Limited
